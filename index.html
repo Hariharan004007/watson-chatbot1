@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant - Your Smart Companion</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      cursor: none;
+    }
+
+    /* Cursor */
+    .cursor, .cursor-follower {
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+    .cursor {
+      width: 20px; height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      transition: all 0.1s ease;
+    }
+    .cursor-follower {
+      width: 40px; height: 40px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    /* Floating emojis */
+    .bg-animation {
+      position: absolute;
+      width: 100%; height: 100%;
+      overflow: hidden;
+    }
+    .floating-emoji {
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.15;
+      animation: float 15s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-50px) rotate(180deg); }
+    }
+    .floating-emoji:nth-child(1){left:10%;top:20%;animation-delay:0s;}
+    .floating-emoji:nth-child(2){left:80%;top:30%;animation-delay:2s;}
+    .floating-emoji:nth-child(3){left:20%;top:70%;animation-delay:4s;}
+    .floating-emoji:nth-child(4){left:70%;top:60%;animation-delay:6s;}
+    .floating-emoji:nth-child(5){left:50%;top:10%;animation-delay:8s;}
+    .floating-emoji:nth-child(6){left:40%;top:80%;animation-delay:10s;}
+
+    /* Text section */
+    .container { text-align: center; z-index: 10; animation: fadeInUp 1s ease; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo { font-size: 5rem; margin-bottom: 1rem; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
+
+    h1 {
+      color: white; font-size: 3.5rem; margin-bottom: 1rem;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 2px 2px 20px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.2); }
+      to { text-shadow: 2px 2px 30px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.4); }
+    }
+    .subtitle { color: rgba(255,255,255,0.9); font-size: 1.5rem; margin-bottom: 3rem; }
+
+    /* Features */
+    .features {
+      display: flex; justify-content: center; gap: 3rem; margin-top: 4rem;
+      animation: fadeInUp 1.5s ease;
+    }
+    .feature { color: white; text-align: center; }
+    .feature-icon {
+      font-size: 3rem; margin-bottom: .5rem; display:inline-block;
+      animation: wiggle 3s ease-in-out infinite;
+    }
+    @keyframes wiggle { 0%,100%{transform:rotate(0deg);}25%{transform:rotate(-10deg);}75%{transform:rotate(10deg);} }
+    .feature:nth-child(2) .feature-icon{animation-delay:1s;}
+    .feature:nth-child(3) .feature-icon{animation-delay:2s;}
+    .feature p { font-size: 1.1rem; opacity: 0.9; }
+
+    /* Responsive */
+    @media (max-width:768px){
+      h1{font-size:2.5rem;}
+      .subtitle{font-size:1.2rem;}
+      .features{flex-direction:column;gap:2rem;}
+      .logo{font-size:4rem;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-animation">
+    <div class="floating-emoji">🤖</div>
+    <div class="floating-emoji">💬</div>
+    <div class="floating-emoji">✨</div>
+    <div class="floating-emoji">🚀</div>
+    <div class="floating-emoji">💡</div>
+    <div class="floating-emoji">⚡</div>
+  </div>
+
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <div class="container">
+    <div class="logo">🤖✨</div>
+    <h1>Your AI Assistant Awaits</h1>
+    <p class="subtitle">Experience intelligent conversations powered by Watson 🚀
+      (click on the right lower button)
+    </p>
+    <div class="features">
+      <div class="feature"><div class="feature-icon">⚡</div><p>Lightning Fast</p></div>
+      <div class="feature"><div class="feature-icon">🧠</div><p>Smart Responses</p></div>
+      <div class="feature"><div class="feature-icon">🎯</div><p>Always Helpful</p></div>
+    </div>
+  </div>
+
+  <!-- Watson Assistant -->
+  <script>
+    window.watsonAssistantChatOptions = {
+      integrationID: "827414bb-5a09-494e-8e70-c812ba46cb7e",
+      region: "au-syd",
+      serviceInstanceID: "d81e7d44-5f54-40a7-a055-059b9d2d3376",
+      onLoad: async (instance) => { 
+        await instance.render();
+        setTimeout(() => {
+          const iframe = document.querySelector("iframe");
+          if (iframe) {
+            iframe.style.position = "fixed";
+            iframe.style.top = "0";
+            iframe.style.left = "0";
+            iframe.style.width = "100vw";
+            iframe.style.height = "100vh";
+            iframe.style.zIndex = "9999";
+            iframe.style.border = "none";
+          }
+        }, 1000);
+      }
+    };
+    setTimeout(() => {
+      const t = document.createElement("script");
+      t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" +
+        (window.watsonAssistantChatOptions.clientVersion || "latest") +
+        "/WatsonAssistantChatEntry.js";
+      document.head.appendChild(t);
+    });
+  </script>
+
+  <script>
+    const cursor = document.querySelector('.cursor');
+    const follower = document.querySelector('.cursor-follower');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        follower.style.left = e.clientX + 'px';
+        follower.style.top = e.clientY + 'px';
+      }, 100);
+    });
+  </script>
+</body>
+</html>
