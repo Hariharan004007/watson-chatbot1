@@ -74,5 +74,4 @@ Hariharan A
 
 
 🔗 LinkedIn
-
-📧 hariharanarunkumar004007@gmail.com
+https://www.linkedin.com/in/hariharan-a-hs0015
